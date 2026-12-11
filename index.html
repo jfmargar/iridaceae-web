@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iridaceae, estado del diseño</title>
+<meta name="claude:search" content="Tablero visual del diseño del videojuego Iridaceae: láminas de personajes, escenas, pruebas de estilo y fotos de referencia, con lo aprobado, lo propuesto y lo pendiente. Se filtra por estado, se amplía cada imagen y se descarga el original suelto o en ZIP. Parece un libro de arte en violeta y dorado; también art book, galería o ficha de proyecto.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:wght@700;800&display=swap">
+<style>
+/* VOICE trabajo interno, con el mundo del juego presente
+   IDEA el libro de arte del juego: láminas grandes con su sello de estado
+   PICTURE la ilustración de combate aprobada, a sangre; después, las láminas de personaje
+   COLOUR blanco y ciruela, violeta de lirio, dorado de la armadura
+   TYPE Alegreya para títulos, Alegreya Sans para texto
+   LAYOUT ilustración arriba, conclusión debajo, personajes a continuación; en móvil, dos columnas */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#170f20);--ink:light-dark(#241633,#f1eaf8);--soft:light-dark(#5f4f70,#b9a9ca);--tint:light-dark(#f1eafa,#23172f);--line:light-dark(#d9cce8,#43315a);--vio:light-dark(#6a2fb5,#b98cf5);--on:light-dark(#fff,#1b1026);--gold:light-dark(#8c6210,#e7c574);--band:#24152f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.2vw,38px)}
+h3{font-size:22px}
+p{margin:0;max-width:68ch}
+a{color:var(--vio)}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.tint{background:var(--tint)}
+.head{display:grid;gap:10px;margin-bottom:26px}
+.head p{color:var(--soft)}
+button,.btn{font:700 16px/1.2 "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--vio)}
+button:active{transform:translateY(1px)}
+button[disabled]{opacity:.6;cursor:progress}
+.pri{background:var(--vio);border-color:var(--vio);color:var(--on)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* portada */
+.top{background:var(--band);color:#f5effb}
+.top>img{width:100%;height:clamp(210px,46vh,480px);object-fit:cover;object-position:50% 42%}
+.sum{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 56px}
+.sum p{color:#d5c6e4;margin-top:12px;font-size:18px}
+.sum ul{list-style:none;margin:0;padding:0;display:grid;gap:14px;align-content:center}
+.sum li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:start}
+.sum .st{color:#f5effb}
+/* sello de estado: pétalo lleno, a medias, vacío */
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;white-space:nowrap;color:var(--ink)}
+.st i{width:15px;height:15px;flex:none;border-radius:0 100% 0 100%;border:2px solid var(--c);background:var(--f)}
+.a i{--c:var(--vio);--f:var(--vio)}
+.p i{--c:var(--gold);--f:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}
+.n i{--c:currentColor;--f:transparent}
+.x i{--c:var(--soft);--f:linear-gradient(135deg,transparent 42%,var(--soft) 42% 58%,transparent 58%)}
+.e i{--c:var(--soft);--f:transparent;border-radius:2px}
+.r i{--c:var(--soft);--f:var(--soft);border-radius:50%}
+.top .a i{--c:#b98cf5;--f:#b98cf5}
+.top .p i{--c:#e7c574;--f:linear-gradient(90deg,#e7c574 50%,transparent 50%)}
+/* navegación */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;max-width:1272px;margin:auto;padding:4px 10px;scrollbar-width:none}
+nav a{flex:none;padding:11px 12px;color:var(--ink);text-decoration:none;font-weight:700}
+nav a:hover{color:var(--vio)}
+@media(max-width:899px){nav{position:static}}
+/* personajes */
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:26px}
+.row .head{margin:0;flex:1 1 420px}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px;grid-auto-flow:dense}
+.cast article{display:flex;flex-direction:column;gap:8px}
+.cast .w{grid-column:span 2}
+.pic{position:relative;padding:0;border:0;background:var(--tint);border-radius:4px;overflow:hidden;display:block;width:100%;cursor:zoom-in;min-height:0}
+.pic img{width:100%;height:100%;object-fit:cover}
+.cast .pic{aspect-ratio:991/1400}
+.cast .w .pic{aspect-ratio:auto;flex:none}
+.cast .w .pic img{height:auto}
+.empty{aspect-ratio:991/1400;border:2px dashed var(--line);border-radius:4px;display:grid;place-content:center;justify-items:center;text-align:center;padding:16px;gap:14px;color:var(--soft)}
+.empty i{width:64px;height:64px;border-radius:0 100% 0 100%;border:2px dashed var(--soft)}
+.cast p{font-size:16px;line-height:1.4}
+.cast small,.note{color:var(--soft);font-size:15px}
+.dl{align-self:start;margin-top:auto;padding:8px 14px}
+/* decisiones */
+.dec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 44px;padding-block:32px;border-top:1px solid var(--line)}
+.dec>div:first-child{display:grid;gap:12px;align-content:start}
+.dec ul{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.opt{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;align-items:start}
+figure{margin:0;display:grid;gap:8px}
+figcaption{font-size:15px;line-height:1.35;color:var(--soft)}
+figcaption b{color:var(--ink)}
+.opt .pic{aspect-ratio:var(--r,16/10)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.names div{background:var(--bg);border-radius:4px;padding:26px 20px;font-size:16px}
+.names b{display:block;font:800 40px/1 Alegreya,Georgia,serif;color:var(--vio);margin-bottom:10px}
+/* mapa */
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:16px 18px 16px 0;border-top:1px solid var(--line)}
+thead th{border:0;padding-block:0 10px}
+tbody th{width:150px;font:700 20px/1.1 Alegreya,Georgia,serif}
+td{width:29%}
+td ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+/* pruebas */
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:4px}
+.lv{white-space:nowrap}
+/* archivo */
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.fil button{display:inline-flex;align-items:center;gap:8px}
+.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fil [aria-pressed=true] i{--c:currentColor}
+.wall{display:flex;flex-wrap:wrap;gap:18px 14px}
+.wall figure{flex:var(--r) 1 calc(var(--r)*190px);max-width:calc(var(--r)*300px);grid-template-rows:auto 1fr}
+.wall .pic{aspect-ratio:var(--r)}
+.wall .px img{image-rendering:pixelated;object-fit:contain}
+.wall figcaption{display:flex;gap:8px;justify-content:space-between;align-items:start}
+.wall figcaption .st{font-size:14px;color:var(--soft)}
+.ic{flex:none;width:44px;padding:0;display:grid;place-items:center}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ruta */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px}
+.steps li{border-top:3px solid var(--line);padding-top:12px;display:grid;gap:6px;align-content:start}
+.steps p{font-size:16px}
+.odd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.odd p{margin-top:6px}
+footer{background:var(--band);color:#d5c6e4}
+footer a{color:#e7c574}
+/* visor */
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#170f20;color:#f5effb}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog::backdrop{background:#170f20}
+.big{display:grid;place-items:center;padding:12px;min-height:0}
+.big img{max-width:100%;max-height:100%;object-fit:contain;min-height:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px max(16px,2vw);background:#24152f}
+.bar p{flex:1 1 260px;font-size:16px;line-height:1.35}
+.bar p span{color:#cbb9dc}
+.bar button{background:transparent;color:#f5effb;border-color:#6a5382}
+.bar .pri{background:#b98cf5;color:#1b1026;border-color:#b98cf5}
+#toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px;max-width:min(92vw,520px);z-index:20}
+#toast:empty{display:none}
+@media(max-width:899px){.dec{grid-template-columns:minmax(0,1fr)}.cast{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sum,.vids,.odd{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:1fr 1fr}.cast{grid-template-columns:1fr 1fr;gap:26px 14px}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.top>img{height:220px;object-position:38% 50%}.sum li{grid-template-columns:108px minmax(0,1fr)}.opt.s{grid-template-columns:1fr 1fr}.names div{padding:18px 14px}
+.stack,.stack tbody{display:block}.stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-top:1px solid var(--line);gap:8px}.stack td,.stack tbody th{width:auto;border:0;padding:0}.stack td::before{content:attr(data-l);display:block;font-weight:700;color:var(--soft);font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top">
+<img src="img/combate-tiempo-real.webp" alt="Iridia ataca con dos espadas mientras Dardo frena con un escudo de luz la embestida de un jabalí gigante">
+<div class="band" style="padding-block:30px 36px"><div class="in sum">
+<div><h1>Iridaceae: el corazón está decidido, falta cómo se ve</h1>
+<p>La historia de fondo, el papel de Dardo y el combate en tiempo real están aprobados. El estilo, la cámara y el conflicto principal siguen abiertos, y Unity aún no se ha inicializado.</p></div>
+<ul>
+<li><span class="st a"><i></i>Aprobado</span><span>Mensaje, pareja protagonista, escama y armadura, combate en tiempo real para un jugador, aspecto de Dardo.</span></li>
+<li><span class="st p"><i></i>Propuesto</span><span>3D anime, bucle de espada y escudo, siete láminas de personaje, semilla narrativa, prototipo por pasos.</span></li>
+<li><span class="st n"><i></i>Pendiente</span><span>Estilo y cámara, nombres, antagonista y final, reglas de la transformación, la niña lectora sin dibujar.</span></li>
+</ul></div></div>
+</header>
+<nav aria-label="Secciones"><div><a href="#personajes">Personajes</a><a href="#decidir">Por decidir</a><a href="#mapa">Mapa por áreas</a><a href="#pruebas">Pruebas de estilo</a><a href="#archivo">Todas las imágenes</a><a href="#ruta">Ruta</a><a href="#revisar">No cuadra</a></div></nav>
+<main>
+<section class="band" id="personajes"><div class="in">
+<div class="row"><div class="head"><h2>Diez personajes, nueve con lámina</h2><p>Toca una lámina para verla entera. Solo el aspecto de Dardo y el concepto de la heroína tienen el visto bueno; edades, habilidades y rasgos escritos en las láminas no están aprobados.</p></div>
+<button class="pri" id="zipcast">Descargar las 9 láminas (ZIP)</button></div>
+<div class="cast" id="cast"></div>
+</div></section>
+
+<section class="band tint" id="decidir"><div class="in">
+<div class="head"><h2>Seis decisiones que desbloquean el resto</h2><p>Ordenadas por lo que frenan: sin saber qué heroína y qué estilo, no se puede generar el primer modelo.</p></div>
+<div id="decs"></div>
+</div></section>
+
+<section class="band" id="mapa"><div class="in">
+<div class="head"><h2>Qué hay cerrado en cada área</h2><p>Según el registro de decisiones a 9 de diciembre de 2026. Lo propuesto no es canon hasta que Julián lo apruebe.</p></div>
+<table class="stack"><thead><tr><th>Área</th><th><span class="st a"><i></i>Aprobado</span></th><th><span class="st p"><i></i>Propuesto</span></th><th><span class="st n"><i></i>Pendiente</span></th></tr></thead><tbody id="map"></tbody></table>
+</div></section>
+
+<section class="band tint" id="pruebas"><div class="in">
+<div class="head"><h2>Lo que ya se ha probado para el estilo</h2><p>Ninguna prueba es arte final. El pixel art se alejó de la ficha o chocó con el escenario; el 2D ilustrado sigue abierto.</p></div>
+<div class="vids">
+<figure><video controls preload="metadata" playsinline poster="img/proteccion-dardo.webp" src="video/demo-combate.mp4"></video><figcaption><b>Combate en una ruina-diorama, 23 s.</b> Espada y escudo, avisos en el suelo, vínculo y ala. Dardo es un marcador gris, no su aspecto.</figcaption><button class="dl" data-v="demo-combate.mp4">Descargar vídeo</button></figure>
+<figure><video controls preload="metadata" playsinline poster="img/sala-ilustrada.webp" src="video/demo-2d-ilustrado.mp4"></video><figcaption><b>2D ilustrado, 11,5 s.</b> Aviso de embestida, protección de Dardo y contraataque con recortes del boceto.</figcaption><button class="dl" data-v="demo-2d-ilustrado.mp4">Descargar vídeo</button></figure>
+</div>
+<table class="stack"><thead><tr><th>Estilo</th><th>Modelado 3D</th><th>Animación</th><th>Texturas y arte 2D</th><th>Parecido a la ficha</th></tr></thead><tbody id="sty"></tbody></table>
+<p class="note" style="margin-top:14px">Costes relativos estimados para dos personas que empiezan con Unity, no horas.</p>
+</div></section>
+
+<section class="band" id="archivo"><div class="in">
+<div class="row"><div class="head"><h2>Todas las imágenes</h2><p>Filtra por estado, amplía o descarga el original. El ZIP incluye lo que tengas filtrado.</p></div><button id="zipwall">Descargar ZIP</button></div>
+<div class="fil" id="fil" role="group" aria-label="Filtrar por estado"></div>
+<div class="wall" id="wall"></div>
+</div></section>
+
+<section class="band tint" id="ruta"><div class="in">
+<div class="head"><h2>El prototipo tiene plan, pero no ha empezado</h2><p>El plan es una propuesta, no un compromiso de alcance. El repositorio del juego contiene hoy solo un README.</p></div>
+<ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" id="revisar"><div class="in">
+<div class="head"><h2>Cosas que no cuadran entre documentos</h2><p>Las he visto al reunir el material. Salvo la de los turnos, no constan en el registro de decisiones.</p></div>
+<div class="odd">
+<div><h3>La página 5 de la ficha v3 tiene los pies cambiados</h3><p>Bajo «Se forma la armadura» aparece el ala; bajo «Se abre el ala», las espadas; y bajo «Aparecen las espadas», la armadura formándose. El storyboard original sí está en orden.</p></div>
+<div><h3>La ficha v3 asigna los nombres</h3><p>Su página 1 dice que Iria imagina a Iridia. El registro de decisiones mantiene esa asignación pendiente.</p></div>
+<div><h3>La guardiana se confunde con la heroína</h3><p>Comparten trenza castaña, flor en el pelo y armadura violeta. Su propia ficha pide que se distingan.</p></div>
+<div><h3>El antiguo portador ya figura como antagonista</h3><p>Lo dice su lámina, pero el antagonista sigue sin decidir y su ficha lo describe como semilla propuesta y posible mentor.</p></div>
+<div><h3>Quedan menús de combate por turnos</h3><p>La lámina «Aventura púrpura», aprobada como referencia visual, incluye una viñeta con el sistema de turnos que se sustituyó el 8 de diciembre. La biblia conserva también el texto antiguo, con una nota.</p></div>
+<div><h3>Hay originales por localizar</h3><p>Faltan los archivos fuente de armadura, exploración y combate por turnos, y tres propuestas visuales sobre la mecánica del compañero.</p></div>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Resumen del repositorio de diseño a 11 de diciembre de 2026. La fuente de verdad sigue siendo el repositorio de diseño, que es privado; el guion por capítulos está en borrador.</p></div></footer>
+
+<dialog id="dlg" aria-label="Visor de imágenes"><div class="big"><img id="dimg" alt=""></div><div class="bar"><p id="dcap"></p><button id="prev" aria-label="Imagen anterior">Anterior</button><button id="next" aria-label="Imagen siguiente">Siguiente</button><button class="pri" id="ddl">Descargar</button><button id="cls">Cerrar</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ST={a:'Aprobado',p:'Propuesto',e:'Prueba',r:'Referencia',x:'Descartado'};
+// id, extensión del original, proporción, estado, título, nota
+const I=[
+['combate-tiempo-real','png',2.16,'a','Combate en tiempo real','Referencia visual aprobada el 9/12. Extraída de la página 6 de la ficha v3'],
+['aventura-purpura-de-iridia-y-dardo','png',1.777,'a','Aventura púrpura','Referencia visual aprobada, con las manchas de Dardo corregidas'],
+['heroina-ficha','png',.708,'a','Heroína','Concepto visual aceptado; no fija el modelo final'],
+['dardo-ficha','png',1.5,'a','Dardo','Aspecto aprobado; no cierra edad, equipo ni habilidades'],
+['iridaceae-ficha','png',.708,'p','Iridaceae, el dragón','Propuesta visual'],
+['antiguo-portador-ficha','png',.708,'p','Antiguo portador','Propuesta visual'],
+['guardiana-ficha','png',.708,'p','Guardiana','Propuesta visual'],
+['herrero-ficha','png',.708,'p','Herrero','Propuesta visual'],
+['anciana-ficha','png',.708,'p','Anciana','Propuesta visual'],
+['sanadora-ficha','png',.708,'p','Sanadora','Propuesta visual'],
+['nino-ficha','png',.708,'p','Niño','Propuesta visual'],
+['armadura-draconica-ficha','jpg',1.333,'p','Armadura dracónica','Ala asimétrica y dos espadas, dirección provisional'],
+['storyboard-transformacion','png',1,'p','Transformación en cuatro pasos','Escama, armadura, ala y espadas'],
+['estudios-de-combate','png',.667,'p','Poses de ofensiva y protección','Los roles están aprobados; las poses son estudios'],
+['ruinas-del-bosque-de-los-iris','png',1.777,'p','Ruinas del Bosque de los Iris','Estudio de entorno. Este Dardo no tiene sus colores reales'],
+['exploracion-ficha','jpg',1.833,'p','Exploración 2.5D','Procede de la ficha histórica'],
+['storyboard','jpg',1.5,'p','Mecánicas en 2D lateral','Planeo, reja y combate en la misma ruina'],
+['sala-ilustrada','jpg',1.777,'p','Sala en 2D ilustrado','Vista en tres cuartos'],
+['sala','jpg',1.777,'e','Prototipo: la sala','Ruina-diorama en isométrica'],
+['aviso-enemigo','jpg',1.777,'e','Prototipo: aviso enemigo','El cono en el suelo anticipa el golpe'],
+['proteccion-dardo','jpg',1.777,'e','Prototipo: Dardo protege','Dardo es un marcador gris'],
+['oleada-ala','jpg',1.777,'e','Prototipo: oleada y ala','Pulso del ala con el vínculo lleno'],
+['movil-vertical','jpg',.462,'e','Prototipo en móvil','Joystick y botones en pantalla'],
+['comparativa-estilos','jpg',1.328,'e','Estilos A a D','La misma sala con cuatro acabados'],
+['pixel-hd2d','jpg',1.59,'e','Estilo E, pixel art HD-2D','Sin decisión'],
+['comparativa-e-f','jpg',2.926,'e','Pixel art: E y F','Maqueta 3D frente a tiles tipo Alundra'],
+['sala-alundra-x3','png',1.429,'e','Sala de tiles','Estilo Alundra'],
+['iridia-caminar','gif',2.714,'e','Iridia caminando','Animación en cuatro direcciones'],
+['escena','jpg',1.829,'e','Escena HD-2D desde la ficha','Según Julián, chocan personajes y escenario'],
+['iridia-pixel-x4','png',.833,'e','Sprite de Iridia','Reducido desde la ficha'],
+['dardo-pixel-x4','png',.891,'e','Sprite de Dardo','Reducido desde la ficha'],
+['retrato-iridia','png',1,'e','Retrato para diálogos','Recorte de la referencia aprobada'],
+['ficha-recorte','jpg',1.15,'e','Recorte de la ficha','Base para los sprites'],
+['dardo-foto-b0386','jpg',.75,'r','Dardo, orejas y manchas','Foto real'],
+['dardo-foto-6250','jpg',.75,'r','Dardo, perfil y lomo','Foto real'],
+['dardo-foto-0025','jpg',.75,'r','Dardo contento','Foto real'],
+['dardo-foto-1721','jpg',1.333,'r','Dardo, oreja izquierda','Foto real'],
+['dardo-foto-5387','jpg',1.067,'r','Dardo, manchas desde arriba','Foto real, recortada'],
+['dardo-foto-4880','jpg',.562,'r','Dardo tumbado','Foto real'],
+['dardo-foto-4947','jpg',.562,'r','Dardo, mancha del lomo','Foto real'],
+...['Identidad','Dirección visual','Experiencia','Combate','Transformación','Siguiente paso'].map((t,i)=>['ficha-v3-p'+(i+1),'png',.744,'r','Ficha v3, página '+(i+1),t]),
+['combate-ficha','jpg',1.895,'x','Combate por turnos','Superado el 8/12 por el tiempo real'],
+['aventura-de-iridia-y-dardo','png',1.777,'x','Aventura de Iridia y Dardo','Descartada como referencia de Dardo'],
+['iridia-y-dardo-aventura-de-iridaceae','png',1.777,'x','Aventura de Iridaceae','Descartada como referencia de Dardo'],
+['iridia-cronicas-del-dragon-iris','png',1.777,'x','Crónicas del Dragón Iris','Descartada como referencia de Dardo'],
+['aventuras-de-iridia-y-dardo','png',1.777,'x','Aventuras de Iridia y Dardo','Descartada como referencia de Dardo']
+].map(([id,ext,r,s,t,n])=>({id,ext,r,s,t,n}));
+const by=Object.fromEntries(I.map(o=>[o.id,o]));
+const src=(o,th)=>o.ext=='gif'?'img/'+o.id+'.gif':'img/'+o.id+'.webp';
+const orig=o=>o.ext=='gif'?'img/'+o.id+'.gif':'orig/'+o.id+'.'+o.ext;
+const st=s=>`<span class="st ${s}"><i></i>${ST[s]}</span>`;
+const pic=(id,th,x='')=>{const o=by[id];return `<button class="pic${/pixel-x4|alundra|caminar/.test(id)?' px':''}" data-z="${id}" ${x} aria-label="Ampliar ${o.t}"><img loading="lazy" src="${src(o,th)}" alt="${o.t}. ${o.n}"></button>`};
+const icon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>';
+
+const C=[
+['heroina-ficha','Mujer de origen corriente, sin linaje ni profecía. Lleva la ofensiva.','Falta: nombre, edad, profesión y personalidad.'],
+['dardo-ficha','Amstaff basado en el perro real de Julián. Protege a la heroína, los dos actúan como uno y no puede morir. Pelaje blanco con manchas negras y orejas asimétricas.','Falta: gestos y manías, habilidades, cómo evoluciona el vínculo y si recibe escama.'],
+[0,'Niña lectora','Imagina la aventura al leer. No es la heroína ni viaja a su mundo.','Falta: lámina, nombre y cómo recibe el libro.'],
+['iridaceae-ficha','Ancestral y casi divino; concede su escama por voluntad propia. Inspirado en el lirio morado.','Falta: nombre definitivo, motivación y relación con la heroína.'],
+['antiguo-portador-ficha','Antiguo héroe que quiere arrebatar el poder a los dragones para salvar a los humanos. Proteger no es controlar.','Falta: nombre, pasado y si es antagonista o mentor.'],
+['guardiana-ficha','Siente miedo, pero se queda a defender al pueblo. No tiene escama.','Falta: un diseño que no recuerde a la heroína.'],
+['herrero-ficha','Protege a sus vecinos con su oficio y sus recursos.',''],
+['anciana-ficha','Acoge y alimenta a desconocidos. La bondad cotidiana sostiene el mundo.',''],
+['sanadora-ficha','Ayuda incluso a quien otros consideran enemigo.',''],
+['nino-ficha','Comparte lo poco que tiene. Un gesto pequeño puede cambiar una vida.','']];
+$('#cast').innerHTML=C.map(c=>c[0]?`<article class="${c[0]=='dardo-ficha'?'w':''}">${pic(c[0])}<h3>${by[c[0]].t}</h3>${c[0]=='heroina-ficha'?'<span class="st a"><i></i>Concepto aceptado</span>':c[0]=='dardo-ficha'?'<span class="st a"><i></i>Aspecto aprobado</span>':st(by[c[0]].s)}<p>${c[1]}</p>${c[2]?`<small>${c[2]}</small>`:''}<button class="dl" data-d="${c[0]}">Descargar</button></article>`
+:`<article><div class="empty"><i></i>Sin ilustración todavía</div><h3>${c[1]}</h3><span class="st n"><i></i>Falta la lámina</span><p>${c[2]}</p><small>${c[3]}</small></article>`).join('')+`<article>${pic('dardo-foto-b0386')}<h3>El Dardo real</h3>${st('r')}<p>La foto manda sobre cualquier ilustración: oreja izquierda negra, derecha blanca y manchas en hombro y grupa.</p><small>Hay seis fotos más en Todas las imágenes.</small><button class="dl" data-d="dardo-foto-b0386">Descargar</button></article>`;
+
+const fig=(id,b,t)=>`<figure>${pic(id)}<figcaption><b>${b}</b> ${t}</figcaption></figure>`;
+const opt=(n,r,a,s='')=>`<div class="opt ${s}" style="--n:${n};--r:${r}">${a.map(x=>fig(...x)).join('')}</div>`;
+const D=[
+['¿Cuál de las dos es la heroína?','Conviven dos diseños con visto bueno que no son la misma persona: pelo violeta y orejas puntiagudas en estilo anime, o trenza castaña en estilo pictórico. Elegir una, o fusionarlas, fija también el tono del juego.',['El primer modelo 3D sale de esta lámina'],opt(2,'4/5',[['ficha-recorte','Aventura púrpura.','Aprobada como referencia visual.'],['heroina-ficha','Lámina del 9/12.','Concepto visual aceptado.']])],
+['¿Qué estilo artístico?','La propuesta es 3D anime con cel shading, modelos generados desde la ficha y animación de biblioteca. Aún no hay ninguna imagen de prueba; lo más parecido es el estilo B del muestrario.',['Alternativas: 2D ilustrado, 2.5D lateral, híbrido y diorama 3D','Comparar todas con la misma sala antes de elegir'],opt(2,'4/3',[['comparativa-estilos','Muestrario A a D.','B es el toon con contorno.'],['sala-ilustrada','2D ilustrado.','Propuesta abierta.']])],
+['¿Desde dónde se mira?','Las salas tipo maqueta de It Takes Two están aprobadas como referencia, pero la cámara sigue pendiente. La vista lateral permite saltos y planeo; la elevada, explorar en varias direcciones.',[],opt(2,'3/2',[['sala','Diorama isométrico.','Cámara fija con seguimiento suave.'],['storyboard','2D lateral.','Greak y Silksong como referencia.']])],
+['¿Cuál es el conflicto?','La semilla: los dragones dejan de intervenir y un antiguo héroe quiere apropiarse de su poder. Julián la valoró bien, sin cerrarla. El borrador de guion plantea comparar tres conflictos antes de escribir la sinopsis.',['Dependen de ella el antagonista, los compañeros y el final'],opt(2,'4/5',[['antiguo-portador-ficha','Antiguo portador.','Antagonista o mentor, por decidir.'],['iridaceae-ficha','El dragón.','Por qué concede la escama, por decidir.']])],
+['¿Qué hace el ala y cuándo hay transformación?','La puesta en escena está dibujada; las reglas no. Se han planteado dos usos: un pulso en área al llenar el vínculo y un planeo breve para alcanzar cornisas.',['Faltan activación, coste y límites'],opt(2,'1',[['storyboard-transformacion','Puesta en escena.','Escama, armadura, ala y espadas.'],['oleada-ala','Pulso del ala.','Como se probó en el prototipo.']])],
+['¿Quién es Iria y quién es Iridia?','Son los nombres de trabajo desde antes de separar a la niña de la heroína. Iridaceae es solo el nombre técnico: el título comercial tampoco está decidido.',[],'<div class="names"><div><b>Iria</b>La ficha v3 se lo da a la niña lectora.</div><div><b>Iridia</b>La ficha v3 se lo da a la heroína.</div></div>']];
+$('#decs').innerHTML=D.map(d=>`<article class="dec"><div><h3>${d[0]}</h3><p>${d[1]}</p>${d[2].length?`<ul>${d[2].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>${d[3]}</article>`).join('');
+
+const M=[
+['Historia','Cualquiera puede ser un héroe|La niña y la heroína son personas distintas; el libro no es un portal|Prólogo-tutorial en ruinas','Los dragones se retiran y un antiguo héroe quiere su poder|Guion en siete bloques, en borrador','Conflicto principal, antagonista y final|Puesta en escena del prólogo'],
+['Dragones y magia','Escasos, ancestrales, casi dioses|La escama se integra en la nuca y manifiesta la armadura|Lirio morado: violeta, lavanda y dorado','Transformación en cuatro pasos|Ala asimétrica y dos espadas, provisional','Número y naturaleza de los dragones|Reglas y costes de la magia'],
+['Combate','Tiempo real, un jugador|Heroína ofensiva, Dardo protector, una sola unidad','Aviso, protección a tiempo, apertura y contraataque|El vínculo se llena y carga el ala|Combo de tres golpes con pocos botones','Enemigos, habilidades y progresión|Qué pasa al perder toda la vida|Dificultad y accesibilidad'],
+['Dardo en juego','Vínculo central; no muere|Secret of Evermore y Ender Lilies como referencias mecánicas','Olfato para señalar pistas y rutas|Acción contextual sobre mecanismos|Incapacitación reversible','Habilidades definitivas|Evolución del vínculo'],
+['Exploración','Salas tipo maqueta de It Takes Two, como referencia','Salas compactas conectadas|Kit modular de ruina|Cámara isométrica casi fija','Cámara y controles, por validar en Unity'],
+['Arte','Aventura púrpura y combate de la ficha v3 como referencias visuales|Aspecto de Dardo','3D anime con cel shading|Comparar cuatro representaciones','Estilo definitivo|Herramienta de imagen a 3D, shader y presupuesto para artista|Diseño de enemigos'],
+['Técnica','Unity y C#|PC, Mac, iOS y Android|Diseño y juego en repositorios separados, con GitFlow en el juego','Animator, Input System, Cinemachine, Timeline y URP','Inicializar Unity|Versión y paquetes|Verificar protecciones de ramas'],
+['Producción','Equipo de hasta dos personas|Aventura contenida, sin mundo abierto por ahora','Prototipo por pasos|Combate mínimo en 2 o 3 semanas','Itinerario de aprendizaje detallado']];
+const ul=s=>'<ul>'+s.split('|').map(x=>`<li>${x}</li>`).join('')+'</ul>';
+$('#map').innerHTML=M.map(m=>`<tr><th>${m[0]}</th><td data-l="Aprobado">${ul(m[1])}</td><td data-l="Propuesto">${ul(m[2])}</td><td data-l="Pendiente">${ul(m[3])}</td></tr>`).join('');
+
+$('#sty').innerHTML=[['A. Low-poly facetado','Bajo','Medio-bajo','Bajo','Media-baja'],['B. Toon suave con contorno','Medio-bajo','Medio-bajo','Bajo','Alta'],['C. Pintado suave','Medio','Medio','Alto','Muy alta'],['D. Recortes 2D en maqueta 3D','Bajo','Alto','Alto','Alta'],['E. Pixel art tipo HD-2D','Medio-bajo','Alto','Medio','Media']].map(r=>`<tr><th style="width:auto">${r[0]}</th>${['Modelado 3D','Animación','Texturas y arte 2D','Parecido a la ficha'].map((l,i)=>`<td style="width:auto" class="lv" data-l="${l}">${r[i+1]}</td>`).join('')}</tr>`).join('');
+
+$('#steps').innerHTML=[['Prueba de estilo','Bocetos, modelo 3D de la heroína, animación de Mixamo y shader anime en Unity.'],['Sala de referencia','Una ruina modular con luz y lirios para comparar cámara y estilo.'],['Movimiento','La heroína con Dardo al lado, hasta que moverse se sienta bien.'],['Combate mínimo','Combo, protección de Dardo y un enemigo que avisa. Entre 2 y 3 semanas.'],['Valoración','¿Apetece repetirlo? ¿Escala a cinco o seis enemigos? ¿Se entiende el papel de Dardo?'],['Ruina breve','Varias salas con exploración, combate, transformación y protección.']].map((s,i)=>`<li><h3>${i}. ${s[0]}</h3><p>${s[1]}</p><span class="st n"><i></i>Sin empezar</span></li>`).join('');
+
+// archivo con filtro
+let cur='';
+const shown=()=>I.filter(o=>!cur||o.s==cur);
+const wall=()=>{
+ $('#fil').innerHTML=[['','Todas'],...Object.entries(ST)].map(([k,v])=>`<button data-f="${k}" aria-pressed="${k==cur}" class="${k?'st '+k:''}">${k?'<i></i>':''}${v} ${I.filter(o=>!k||o.s==k).length}</button>`).join('');
+ $('#wall').innerHTML=shown().map(o=>`<figure style="--r:${o.r}">${pic(o.id,1)}<figcaption><span><b>${o.t}</b><br>${o.n}<br>${st(o.s)}</span><button class="ic" data-d="${o.id}" aria-label="Descargar ${o.t}" title="Descargar">${icon}</button></figcaption></figure>`).join('');
+ $('#zipwall').textContent=`Descargar ${shown().length} en ZIP`;
+};
+wall();
+
+// descargas: capacidad del artifact; fuera de claude.ai, descarga normal del navegador
+const toast=(t,ms=5000)=>{$('#toast').textContent=t;clearTimeout(toast.k);if(ms)toast.k=setTimeout(()=>$('#toast').textContent='',ms)};
+const inClaude=!!window.claude?.use;
+const api=inClaude?window.claude.use('downloads').catch(()=>null):null;
+const save=async(name,blob)=>{
+ if(!inClaude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);return toast('Descarga lista: '+name)}
+ const d=await Promise.race([api,new Promise(r=>setTimeout(()=>r(null),8000))]);
+ if(!d)return toast('Esta vista no permite descargar. Abre la página en claude.ai desde un navegador.');
+ try{await d.save({filename:name,data:blob});toast('Descarga lista: '+name)}
+ catch(e){toast(e.code=='declined'?'Descarga cancelada.':e.code=='rate_limited'?'Hay otra descarga abierta. Espera un momento y repite.':e.code=='host_unavailable'?'Esta app no puede guardar archivos. Abre la página en un navegador.':'No se ha podido descargar '+name+'.')}
+};
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.blob()};
+const one=async(b,name,url)=>{b.disabled=true;toast('Preparando '+name+'…',0);try{await save(name,await get(url))}catch{toast('No se ha podido cargar '+name+'.')}b.disabled=false};
+// ZIP sin compresión: las imágenes ya vienen comprimidas
+const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=u=>{let c=-1;for(const b of u)c=T[(c^b)&255]^(c>>>8);return(c^-1)>>>0};
+const zip=files=>{
+ const out=[],dir=[];let off=0;const en=new TextEncoder();
+ for(const[name,u]of files){
+  const n=en.encode(name),c=crc(u),h=new DataView(new ArrayBuffer(26));
+  [[0,20,2],[2,2048,2],[4,0,2],[6,0,2],[8,0x5D8B,2],[10,c,4],[14,u.length,4],[18,u.length,4],[22,n.length,2],[24,0,2]].forEach(([p,v,s])=>s==2?h.setUint16(p,v,true):h.setUint32(p,v,true));
+  const sig=new Uint8Array([80,75,3,4]);out.push(sig,h.buffer,n,u);
+  const e=new DataView(new ArrayBuffer(16));e.setUint32(12,off,true);
+  dir.push(new Uint8Array([80,75,1,2,20,0]),h.buffer,e.buffer.slice(2),n);
+  off+=30+n.length+u.length;
+ }
+ const size=dir.reduce((a,x)=>a+(x.byteLength),0),end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,size,true);end.setUint32(16,off,true);
+ return new Blob([...out,...dir,end.buffer],{type:'application/zip'});
+};
+const many=async(b,list,name)=>{
+ b.disabled=true;const f=[];
+ try{for(const o of list){toast(`Preparando ${f.length+1} de ${list.length}…`,0);f.push([o.id+'.'+o.ext,new Uint8Array(await(await get(orig(o))).arrayBuffer())])}await save(name,zip(f))}
+ catch{toast('No se ha podido preparar el ZIP. Prueba a descargar las imágenes de una en una.')}
+ b.disabled=false;
+};
+
+// visor
+let set=[],at=0;const dlg=$('#dlg');
+const show=()=>{const o=set[at];$('#dimg').src=src(o);$('#dimg').alt=o.t;$('#dcap').innerHTML=`<b>${o.t}</b> · ${ST[o.s]}<br><span>${o.n}</span>`;$('#ddl').textContent='Descargar '+o.ext.toUpperCase()};
+const go=d=>{at=(at+d+set.length)%set.length;show()};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);$('#cls').onclick=()=>dlg.close();
+$('#ddl').onclick=e=>{const o=set[at];one(e.currentTarget,o.id+'.'+o.ext,orig(o))};
+dlg.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+new MutationObserver(()=>(dlg.open?dlg:document.body).append($('#toast'))).observe(dlg,{attributes:true,attributeFilter:['open']});
+document.addEventListener('click',e=>{
+ const z=e.target.closest('[data-z]'),d=e.target.closest('[data-d]'),f=e.target.closest('[data-f]'),v=e.target.closest('[data-v]');
+ if(z){const box=z.closest('#cast,#wall,.opt');set=[...box.querySelectorAll('[data-z]')].map(x=>by[x.dataset.z]);at=set.indexOf(by[z.dataset.z]);show();dlg.showModal()}
+ if(d){const o=by[d.dataset.d];one(d,o.id+'.'+o.ext,orig(o))}
+ if(f){cur=f.dataset.f;wall();$(`[data-f="${cur}"]`).focus()}
+ if(v)one(v,v.dataset.v,'video/'+v.dataset.v);
+});
+$('#zipcast').onclick=e=>many(e.currentTarget,C.filter(c=>c[0]).map(c=>by[c[0]]),'iridaceae-personajes.zip');
+$('#zipwall').onclick=e=>many(e.currentTarget,shown(),`iridaceae-${cur?ST[cur].toLowerCase():'imagenes'}.zip`);
+}
+</script>
+</body>
+</html>
